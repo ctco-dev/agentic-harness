@@ -1,0 +1,33 @@
+{
+  "description": "Status values: not-started | in-progress | passing | blocked. Mark a feature passing only with observed evidence (see AGENTS.md).",
+  "features": [
+    {
+      "id": "F1",
+      "title": "Server starts with `npm start` on PORT and GET /health returns { \"status\": \"ok\" }",
+      "status": "not-started",
+      "evidence": "",
+      "testedAt": ""
+    },
+    {
+      "id": "F2",
+      "title": "POST /tasks creates a task (201, done=false; 400 on blank title); GET /tasks lists all tasks",
+      "status": "not-started",
+      "evidence": "",
+      "testedAt": ""
+    },
+    {
+      "id": "F3",
+      "title": "PATCH /tasks/:id sets done (200; 404 unknown id; 400 if done is not a boolean)",
+      "status": "not-started",
+      "evidence": "",
+      "testedAt": ""
+    },
+    {
+      "id": "F4",
+      "title": "Tasks persist in DATA_FILE (default data/tasks.json) and survive a server restart",
+      "status": "not-started",
+      "evidence": "",
+      "testedAt": ""
+    }
+  ]
+}
