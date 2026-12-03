@@ -94,4 +94,5 @@ If winget is blocked on your machine, ask the facilitator: laptops should arrive
 |---|---|
 | `claude: command not found` | Install Claude Code per the [official docs](https://code.claude.com/docs/en/overview), reopen the terminal. |
 | `npm install` fails during setup | Check network/registry/proxy access. Run `npm install` in the run folder after fixing. |
+| An older setup script failed to commit the initial state with `pathspec 'lab'` or `pathspec 'state'` | In the existing run folder, run `git -c user.name=lab -c user.email=lab@example.invalid commit -q -m "Initial lab state"`. |
 | Login opens a browser that is blocked | Ask the facilitator; use the organisational sign-in route for your laptop. |

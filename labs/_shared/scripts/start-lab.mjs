@@ -79,9 +79,9 @@ try {
   if (error.code !== "EEXIST") throw error;
 }
 
-// shell on Windows so that npm (npm.cmd) resolves
+// Only npm needs a shell on Windows; git arguments must not be split by cmd.exe.
 const run = (cmd, cmdArgs) =>
-  spawnSync(cmd, cmdArgs, { cwd: runDir, stdio: "inherit", shell: process.platform === "win32" });
+  spawnSync(cmd, cmdArgs, { cwd: runDir, stdio: "inherit", shell: process.platform === "win32" && cmd === "npm" });
 const runOrFail = (cmd, cmdArgs, message) => {
   const result = run(cmd, cmdArgs);
   if (result.error) fail(`${message}: ${result.error.message}`);

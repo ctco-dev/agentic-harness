@@ -13,7 +13,9 @@ const checks = [
 if (process.platform === "win32") {
   // Lab 01's init.sh needs bash; Git for Windows provides Git Bash.
   const bashPaths = ["C:\\Program Files\\Git\\bin\\bash.exe", "C:\\Program Files (x86)\\Git\\bin\\bash.exe"];
-  checks.push({ name: "Bash (Git Bash)", cmd: existsSync(bashPaths[0]) ? bashPaths[0] : existsSync(bashPaths[1]) ? bashPaths[1] : "bash", args: ["--version"] });
+  const bash = bashPaths.find((p) => existsSync(p));
+  // cmd.exe needs the executable path quoted when it contains spaces.
+  checks.push({ name: "Bash (Git Bash)", cmd: bash ? `"${bash}"` : "bash", args: ["--version"] });
 }
 
 let failed = 0;
