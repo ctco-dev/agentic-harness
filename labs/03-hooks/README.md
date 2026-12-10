@@ -93,10 +93,6 @@ Both reference scripts are in `solution/`; try writing yours first.
 - What did the Stop hook change about *when the agent considers itself done*?
 - Fill in the hook rows of the shared `conclusion.md` printed by the setup script.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

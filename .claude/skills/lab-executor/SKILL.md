@@ -47,7 +47,7 @@ experiment, make the observations, and own the conclusions.
    it. Ask a brief reflection question; let them decide what surprised them and
    whether the evidence supports a failure-mode classification.
 
-## Debrief
+## Wrap-up and conclusion
 
 - Help draft only conclusions supported by recorded runs. Cite each as
   `lab ID, evidence row #`, distinguish observation from interpretation, and

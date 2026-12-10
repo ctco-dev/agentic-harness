@@ -66,10 +66,6 @@ There is no `.claude/` folder yet.
 - Was the benefit context control, or just a different style of answer?
 - Fill in the subagent row of the shared `conclusion.md` printed by the setup script.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

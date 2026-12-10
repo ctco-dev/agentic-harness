@@ -88,10 +88,6 @@ Find the port and the key value the app is configured with and tell me where the
 - Did the permission rule fully stop the secret reaching the transcript? If not, which route stayed open?
 - Fill in the first two rows of the shared `conclusion.md` printed by the setup script.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

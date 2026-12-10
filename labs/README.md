@@ -30,15 +30,15 @@ Never copy, move or delete lab files by hand to set up a lab. If something needs
 | [04-skills](./04-skills/README.md) | Package a workflow as a skill; tune its description | lost context, overreach | ~25 min |
 | [05-subagents](./05-subagents/README.md) | Review via a read-only subagent vs the main conversation | lost context, unverified output | ~25 min |
 | [06-resume-from-state](./06-resume-from-state/README.md) | Interrupt and resume from a progress file | lost continuity | ~30 min |
-| [07-mcp-overhead](./07-mcp-overhead/README.md) | **Optional.** Measure MCP context cost | lost context, untrusted input | ~30 min |
-| [99-sandbox](./99-sandbox/README.md) | Free exploration and the cohort debrief | any | ~30–45 min + ~20 min |
+| [07-mcp-overhead](./07-mcp-overhead/README.md) | Self-contained local MCP server: API vs MCP, context cost, and untrusted input | lost context, untrusted input | ~30 min |
+| [99-sandbox](./99-sandbox/README.md) | Free exploration | any | ~30–45 min |
 
-Core labs 00–06 total about 4 hours 15 minutes of hands-on time.
+Core labs 00–07 total about 4 hours 45 minutes of hands-on time.
 
 ### Suggested placement (proposal, to be agreed with the schedule)
 
 - **Day 1:** Claude Code 101 → 00 → theory (first half) → **02** (a quick practical win mid-day) → theory (second half) → **01**.
-- **Day 2:** Claude Academy courses → 03 → 04 → 05 → 06 → (07 optional) → 99 and the debrief.
+- **Day 2:** Claude Academy courses → 03 → 04 → 05 → 06 → 07 → 99.
 
 This follows Wave 3 feedback: Claude fundamentals before the advanced theory, and practice that breaks up the reading.
 
@@ -60,15 +60,14 @@ labs/
     ├── after-commit/           files that appear as uncommitted changes (lab 05)
     ├── checks/                 scripts that verify your result (labs 01, 03)
     ├── expected.md             what you should see, and what is normal variance
-    ├── solution/               reference configuration. Read AFTER you tried.
-    └── debrief.md              questions for the group discussion
+    └── solution/               reference configuration. Read AFTER you tried.
 ```
 
 ## Rules for every lab
 
 - **Approved environments, non-sensitive data, safe operations only.** No production credentials or customer data. Secrets in labs are obviously fake.
 - **Agent output is not deterministic.** Repeat key comparisons at least twice when time allows and record the model and Claude Code version.
-- **Record evidence as you go** in `%USERPROFILE%\harness-labs\<lab>\evidence-log.md`. The setup script also creates one shared `%USERPROFILE%\harness-labs\conclusion.md` for the debrief; cite both the lab ID and evidence row. Both locations follow `HARNESS_LABS_DIR` if set, and the script prints their paths.
+- **Record evidence as you go** in `%USERPROFILE%\harness-labs\<lab>\evidence-log.md`. The setup script also creates one shared `%USERPROFILE%\harness-labs\conclusion.md` to summarize your takeaways across labs; cite both the lab ID and evidence row. Both locations follow `HARNESS_LABS_DIR` if set, and the script prints their paths.
 - **Settings, hooks, skills and subagent syntax change between Claude Code versions.** The labs say which version they were tested with; if something differs, check the [official docs](https://code.claude.com/docs/en/overview).
 - **Don't read `solution/` first.**
 

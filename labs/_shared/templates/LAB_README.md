@@ -33,10 +33,6 @@ For each step: **Do**, **Record**, **Expect**.
 - Run `<check command>` (if the lab has one).
 - Answer the questions at the end of this README.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md) before the group discussion.
-
 ## Troubleshooting
 
 | Symptom | Fix |

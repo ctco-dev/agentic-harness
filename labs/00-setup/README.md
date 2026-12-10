@@ -35,7 +35,7 @@ winget install -e --id Anthropic.ClaudeCode --accept-package-agreements --accept
 Then **close the terminal and open a new one** (otherwise the new tools are not on PATH). You do not need the Claude desktop app (`Anthropic.Claude`); the labs use the CLI.
 winget installs of Claude Code do not auto-update: leave the version alone during the training.
 
-If winget is blocked on your machine, ask the facilitator: laptops should arrive with these installed.
+If winget is blocked on your machine, install Git, Node.js LTS, and Claude Code through your organisation's software portal or IT support.
 
 ## 2. Steps
 
@@ -95,4 +95,4 @@ If winget is blocked on your machine, ask the facilitator: laptops should arrive
 | `claude: command not found` | Install Claude Code per the [official docs](https://code.claude.com/docs/en/overview), reopen the terminal. |
 | `npm install` fails during setup | Check network/registry/proxy access. Run `npm install` in the run folder after fixing. |
 | An older setup script failed to commit the initial state with `pathspec 'lab'` or `pathspec 'state'` | In the existing run folder, run `git -c user.name=lab -c user.email=lab@example.invalid commit -q -m "Initial lab state"`. |
-| Login opens a browser that is blocked | Ask the facilitator; use the organisational sign-in route for your laptop. |
+| Login opens a browser that is blocked | Use your organisation's standard sign-in route for Claude Code (or contact IT support if access is not yet provisioned). |

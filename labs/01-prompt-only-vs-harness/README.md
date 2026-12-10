@@ -96,10 +96,6 @@ Also created once: `evidence-log.md` next to the run folders (the script prints 
 - Which harness file seemed to do the most work? What evidence do you have for that?
 - Was the difference smaller than you expected? On a task this small that is a valid result. What would change on a bigger task?
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

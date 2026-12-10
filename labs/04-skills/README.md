@@ -78,10 +78,6 @@ git clean -fd src test docs
 - When is `CLAUDE.md` still the right place? (Hint: things the agent must always know.)
 - Fill in the skill row of the shared `conclusion.md` printed by the setup script.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

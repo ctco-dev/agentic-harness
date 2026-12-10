@@ -62,10 +62,6 @@ Reference versions are in `solution/`; write your own first.
 - A progress file only helps if the workflow tells the agent to read and maintain it. Which sentence in your `CLAUDE.md` made that happen?
 - Fill in the progress-file row of the shared `conclusion.md` printed by the setup script.
 
-## 4. Debrief
-
-Prepare answers for [debrief.md](./debrief.md).
-
 ## Troubleshooting
 
 | Symptom | Fix |

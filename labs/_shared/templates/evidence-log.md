@@ -1,7 +1,7 @@
 # Evidence log
 
 > **Why we record this.** Agent output is not deterministic. One lucky or unlucky run proves little, so every
-> conclusion you draw has to point at a recorded run. This log is also what you bring to the debrief.
+> conclusion you draw has to point at a recorded run.
 > You don't need polished prose: a line per run is enough.
 
 **Fill in once**
