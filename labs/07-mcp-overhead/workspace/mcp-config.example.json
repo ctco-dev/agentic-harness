@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "backlog": {
+      "command": "node",
+      "args": ["mcp-server/backlog-mcp.mjs"]
+    }
+  }
+}

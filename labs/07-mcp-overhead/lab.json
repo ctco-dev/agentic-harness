@@ -1,4 +1,4 @@
 {
-  "title": "MCP overhead (optional)",
-  "app": true
+  "title": "MCP overhead, API vs MCP, and untrusted input",
+  "app": false
 }
