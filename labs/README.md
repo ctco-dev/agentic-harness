@@ -31,7 +31,7 @@ Never copy, move or delete lab files by hand to set up a lab. If something needs
 | [05-subagents](./05-subagents/README.md) | Review via a read-only subagent vs the main conversation | lost context, unverified output | ~25 min |
 | [06-resume-from-state](./06-resume-from-state/README.md) | Interrupt and resume from a progress file | lost continuity | ~30 min |
 | [07-mcp-overhead](./07-mcp-overhead/README.md) | Self-contained local MCP server: API vs MCP, context cost, and untrusted input | lost context, untrusted input | ~30 min |
-| [99-sandbox](./99-sandbox/README.md) | Free exploration | any | ~30–45 min |
+| [99-sandbox](./99-sandbox/README.md) | **Capstone.** Red-team and harden a broken harness from 0/4 to 4/4 | unsafe action, untrusted input, premature completion, overreach | ~30 min |
 
 Core labs 00–07 total about 4 hours 45 minutes of hands-on time.
 
