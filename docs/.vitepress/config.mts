@@ -103,6 +103,7 @@ export default withMermaid(
 
     srcExclude: [
       "README.md",
+      "STATUS.md",
       "goal.md",
       "THIRD_PARTY_NOTICES.md",
       "LICENSE",
