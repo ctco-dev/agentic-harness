@@ -1,0 +1,523 @@
+/* ===== Agentic Harness Engineering — Custom VitePress Styles ===== */
+@import './branding.css';
+
+/* ---------- Global typography ---------- */
+.vp-doc {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.vp-doc h1 {
+  font-family: var(--vp-font-family-heading);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc h2 {
+  font-family: var(--vp-font-family-heading);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+/* ---------- Links ---------- */
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+  text-decoration: underline;
+}
+
+/* ---------- Blockquotes ---------- */
+.vp-doc blockquote {
+  border-left: 4px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 20px;
+  margin: 16px 0;
+  font-style: normal;
+}
+
+.vp-doc blockquote p {
+  margin: 0;
+}
+
+/* ---------- Code blocks ---------- */
+.vp-doc code {
+  font-family: var(--vp-font-family-mono);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 12px;
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-elv);
+}
+
+.vp-doc div[class*='language-'] button.copy {
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+
+.vp-doc :not(pre) > code {
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-1);
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  font-size: 0.88em;
+}
+
+/* ---------- Lists ---------- */
+.vp-doc ul, .vp-doc ol {
+  padding-left: 1.25rem;
+}
+
+.vp-doc li {
+  margin: 6px 0;
+}
+
+.vp-doc li::marker {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---------- Custom containers ---------- */
+.vp-doc .custom-block {
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-weight: 600;
+}
+
+/* ---------- Sidebar ---------- */
+.VPSidebar {
+  width: min(360px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 28px 24px 96px;
+  background-color: var(--vp-sidebar-bg-color) !important;
+  border-right: 1px solid var(--vp-c-divider) !important;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebar .VPSidebarItem .item .link {
+  position: relative;
+  align-items: flex-start;
+  border-radius: 8px !important;
+  transition: background-color 0.2s, color 0.2s;
+  color: var(--vp-c-text-2) !important;
+  font-size: 0.88rem;
+  padding: 7px 12px !important;
+  margin: 2px 0;
+}
+
+.VPSidebar .VPSidebarItem .item .text {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.VPSidebar .VPSidebarItem .item .link:hover {
+  color: var(--vp-c-text-1) !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link {
+  color: var(--vp-c-text-1) !important;
+  font-weight: 600 !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link::before {
+  display: none !important;
+}
+
+.dark .VPSidebar .VPSidebarItem .item .link:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .VPSidebar .VPSidebarItem.is-active > .item > .link {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ---------- Navigation ---------- */
+.VPNav {
+  background-color: var(--vp-nav-bg-color);
+}
+
+.VPNav .VPNavBar {
+  background-color: transparent;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBarTitle {
+  font-family: var(--vp-font-family-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarTitle .title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.VPNavBarTitle .logo {
+  height: 26px;
+  width: 26px;
+  margin-right: 2px;
+}
+
+.VPNavBarMenu {
+  align-items: center;
+}
+
+.VPNavBarMenuLink {
+  position: relative;
+  color: var(--vp-c-text-2) !important;
+  font-weight: 500 !important;
+  padding: 0 2px !important;
+  margin: 0 12px;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPNavBarMenuLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--vp-c-brand-1);
+}
+
+/* GitHub pill button */
+.VPNavBarSocialLink {
+  background-color: #1A1A1A !important;
+  color: #FFFFFF !important;
+  border-radius: 20px;
+  padding: 0 14px 0 10px !important;
+  height: 32px !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center;
+  text-decoration: none;
+  gap: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.VPNavBarSocialLink:hover {
+  background-color: #333333 !important;
+}
+
+.VPNavBarSocialLink::after {
+  content: 'GitHub';
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--vp-font-family-base);
+  margin-left: 4px;
+}
+
+.dark .VPNavBarSocialLink {
+  background-color: #E5E5E5 !important;
+  color: #1A1A1A !important;
+}
+
+.dark .VPNavBarSocialLink:hover {
+  background-color: #FFFFFF !important;
+}
+
+/* ---------- Tables ---------- */
+.vp-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc th, .vp-doc td {
+  padding: 10px 16px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc th {
+  background: var(--vp-c-brand-soft);
+  font-weight: 600;
+}
+
+/* ---------- Horizontal rule ---------- */
+.vp-doc hr {
+  border: none;
+  border-top: 1px solid var(--vp-c-divider);
+  margin: 2rem 0;
+}
+
+/* ---------- Mermaid Charts & Fullscreen Viewer ---------- */
+.vp-doc .mermaid {
+  background: transparent;
+  border: 0;
+  padding: 12px 0;
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.vp-doc .mermaid svg {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: min(68vh, 760px) !important;
+  margin: 0 auto;
+}
+
+.vp-doc .mermaid .label,
+.vp-doc .mermaid .nodeLabel,
+.vp-doc .mermaid .edgeLabel {
+  font-size: 16px !important;
+}
+
+.vp-doc .mermaid::after {
+  content: 'Click to expand';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.vp-doc .mermaid:hover::after,
+.vp-doc .mermaid:focus-visible::after {
+  opacity: 1;
+}
+
+.vp-doc .mermaid:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 6px;
+}
+
+.dark .vp-doc .mermaid::after {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.has-mermaid-viewer,
+html.has-mermaid-viewer body {
+  overflow: hidden;
+}
+
+.mermaid-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+.mermaid-viewer.is-open {
+  display: block;
+}
+
+.mermaid-viewer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--vp-c-bg);
+}
+
+.mermaid-viewer__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mermaid-viewer__toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mermaid-viewer__tool,
+.mermaid-viewer__close {
+  border: 0;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mermaid-viewer__tool:hover,
+.mermaid-viewer__close:hover {
+  background: var(--vp-c-bg-elv);
+}
+
+.mermaid-viewer__tool--label {
+  width: auto;
+  min-width: 72px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mermaid-viewer__body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  cursor: zoom-out;
+  background: var(--vp-c-bg);
+}
+
+.mermaid-viewer__stage {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.mermaid-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  background: transparent;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ---------- Card components for landing page ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 20px;
+  background-color: var(--vp-c-bg-elv);
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.dark .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  margin: 0 0 8px 0 !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--vp-c-text-1);
+}
+
+.card p {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* ---------- Index list ---------- */
+.index-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 16px 0 !important;
+}
+
+.index-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 12px !important;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.index-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vp-c-brand-1);
+}
+
+.index-list strong {
+  color: var(--vp-c-text-1);
+}
+
+.index-list a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.VPContent {
+  transition: background-color 0.3s;
+}
