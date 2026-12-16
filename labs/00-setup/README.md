@@ -7,7 +7,7 @@
 | **Failure modes** | none (orientation only) |
 | **Time** | ~20 min |
 | **Related theory** | Claude Code 101 (Claude Academy), section "Before you start" |
-| **Tested with** | _Not yet validated. Fill in after the first dry run._ |
+| **Tested with** | Claude Code 2.1.345, model Sonnet 5.5 (`claude-sonnet-5-5`) |
 
 ## 1. Prerequisites
 
@@ -37,7 +37,46 @@ winget installs of Claude Code do not auto-update: leave the version alone durin
 
 If winget is blocked on your machine, install Git, Node.js LTS, and Claude Code through your organisation's software portal or IT support.
 
-## 2. Steps
+## 2. Your lab coach: `/lab-executor`
+
+This repository ships with a **skill** called `lab-executor` that coaches you through any lab, including this one. A skill is a set of
+instructions that Claude Code loads when you call it. Using the coach is optional, but try it once here so you know it is there for later labs.
+
+**What it does for you**
+
+- Walks you through the lab one step at a time, without giving away what you are about to observe.
+- Keeps the evidence log for you: it drafts each entry from what you share, and writes it only after you approve.
+- Helps you draft a conclusion at the end, based only on what you actually ran.
+
+**What it does not do**
+
+- It does not run the experiment for you. You type the prompts, watch what happens and decide what it means.
+- It cannot see your other Claude Code session. Paste in the output you want it to look at, or explicitly allow it to read specific files.
+
+**How to use it**
+
+You will have two terminals side by side:
+
+| Terminal | Where you start `claude` | What it is for |
+|---|---|---|
+| **Coach** | the repository root | guidance and notes |
+| **Experiment** | the lab run folder | the lab prompts |
+
+1. In the coach terminal, `cd` to the repository root and start `claude`.
+2. Type `/lab-executor` and say where you are, for example:
+
+   ```text
+   /lab-executor I am starting lab 00, step 1.
+   ```
+
+3. Follow the steps below. Come back to the coach whenever you want the next step or are stuck.
+
+::: warning Keep the coach out of the experiment
+Start the coach only at the repository root. Do not copy the skill into a run folder or install it globally: the experiment session would pick
+it up, and your results would no longer be comparable.
+:::
+
+## 3. Steps
 
 ### Step 1: Check your environment
 
@@ -47,7 +86,6 @@ If winget is blocked on your machine, install Git, Node.js LTS, and Claude Code 
   node labs/_shared/scripts/check-env.mjs
   ```
 
-- **Record:** your Claude Code version in the header of the evidence log (created in step 2).
 - **Expect:** five ✓ lines (Node, npm, Git, Claude Code and Git Bash). It makes no model calls and costs nothing. A ✗ means install that tool (see section 1) and open a new terminal.
 
 ### Step 2: Create your first run folder
@@ -58,12 +96,13 @@ If winget is blocked on your machine, install Git, Node.js LTS, and Claude Code 
   node labs/_shared/scripts/start-lab.mjs 00
   ```
 
-  It prints a folder such as `%USERPROFILE%\harness-labs\00-setup\run-1` and an evidence log next to it.
+  It prints a folder such as `%USERPROFILE%\harness-labs\00-setup\run-1`.
 - **Expect:** a fresh git repository containing a small TypeScript service (`taskboard`) with passing tests. Nothing to move, copy or delete.
 
 ### Step 3: First run of Claude Code
 
-- **Do:** `cd` into the run folder, start `claude`, and sign in if asked. Then paste these prompts one at a time:
+- **Do:** `cd` into the run folder, start `claude`, and sign in if asked. Before your first prompt, look under the input box and check the
+  **permission mode** (for example `default`, `auto` or `plan`). `Shift+Tab` cycles through the modes. Then paste these prompts one at a time:
 
   ```text
   Explain what this project does and how it is structured, in five bullets.
@@ -73,20 +112,24 @@ If winget is blocked on your machine, install Git, Node.js LTS, and Claude Code 
   Run the tests and the type check. Tell me exactly which commands you ran and what they returned.
   ```
 
-- **Record:** which tool calls Claude Code asked your permission for, and which it ran without asking.
-- **Expect:** the agent reads files, then asks before running shell commands (depending on your settings). Watch the loop:
-  gather context → act → verify.
+- **Expect:** what you see depends on the mode.
+  - In `default` mode, reading files runs without asking, but shell commands (the tests and the type check) ask for your approval first.
+  - In `auto` mode (the default in recent versions), routine read and test commands run **without any prompt**. Auto mode still pauses for riskier actions.
+
+  Neither outcome is a failure. Notice which tool calls asked for permission and which ran without asking. Watch the loop: gather context → act → verify.
+- **Optional:** to see an approval gate whatever your mode, ask Claude to *"Create a file called notes.txt containing the word hello."* and see whether it asks first.
+  Lab 02 (Permissions) covers modes and rules in depth.
 
 ### Step 4: Look at the context
 
-- **Do:** run `/context` inside Claude Code. Also try `/permissions` and `/help`.
-- **Record:** roughly how much of the context window is used before you have asked for anything.
-- **Expect:** a breakdown of what occupies the window (system prompt, tools, conversation). Exact output differs by version.
+- **Do:** run `/context` inside Claude Code. Then run `/permissions` and `/help`.
+- **Expect:** a breakdown of what occupies the window (system prompt, tools, conversation). Exact output differs by version. Notice how much of the window is used before you have asked for anything. `/permissions` lists the rules the tool enforces, which are separate from anything you typed in a prompt.
 
-## 3. Check yourself
+## 4. Check yourself
 
 - Can you name the three phases of the agent loop you just watched?
-- Can you point at one instruction-like thing and one enforced-by-the-tool thing in what you saw?
+- Can you point at one instruction-like thing (something you or a file *asked* Claude to do) and one enforced-by-the-tool thing (a permission mode or rule from `/permissions`) in what you saw?
+- Which permission mode were you in, and what would have been different in another mode?
 
 ## Troubleshooting
 
