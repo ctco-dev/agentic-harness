@@ -11,18 +11,22 @@
 
 ## API vs. MCP (in 30 seconds)
 
-A common misconception is that MCP is "a new kind of REST API". It is not — **MCP is a standard adapter layer sitting in front of an API or data source**:
+MCP is not a new kind of API. It is a **standard plug** in front of an API or data source you already have, so any AI client can use it in the same way. The Academy course showed you how such a server is built. This lab shows what it costs and how to control it in Claude Code.
 
 ```text
 Claude Code  <── MCP (tools/list, tools/call) ──>  MCP Server (adapter)  <── HTTP / SDK / files ──>  Actual API / Data
 ```
 
-| | Direct API / CLI | MCP Server |
+| | CLI / direct API (+ a short `SKILL.md`) | MCP server |
 |---|---|---|
-| **Who it is for** | Software, scripts, humans (`curl`, SDK, CLI) | Any MCP-compatible AI client |
-| **How the agent discovers it** | On demand (reads `--help`, docs, or a `SKILL.md`) | Automatically at startup via `tools/list` |
-| **Upfront context cost** | 0 tokens until used | Every exposed tool schema costs context tokens (or triggers tool-search deferral) |
-| **Trust boundary** | Your code parses the response | Response text flows straight into the model's reasoning loop |
+| **Who can use it** | Agents with a shell (Claude Code), scripts, humans | Any MCP client: Claude Code, Claude Desktop, IDEs, other agents, even without a shell |
+| **How the agent finds it** | Reads `--help`, docs or a skill | Gets a list of named tools automatically |
+| **Context cost** | Nothing until used | Tool descriptions cost context. Claude Code defers them by default (tool search), but large servers still add up. |
+| **Credentials** | Usually the agent's environment (`.env`, tokens the agent can read) | Can stay inside the server: the agent calls a tool and never sees the token |
+| **Permissions** | `Bash(...)` pattern rules, which are easy to work around | Allow or deny each tool by name, for example `mcp__backlog__backlog_add_comment` (Step 5) |
+| **Untrusted output** | Enters the model's context | Enters the model's context, so the same risk applies (Part B) |
+
+> **Takeaway:** for a one-off or team-local job, a CLI plus a short skill (Lab 04) is cheaper. Use MCP when **several tools or clients** need the same integration, when **credentials must stay out of the agent's reach**, or when you need **per-action permissions**. Either way, treat what comes back as untrusted input.
 
 In this lab, both `mcp-server/backlog-mcp.mjs` and `scripts/backlog-cli.mjs` talk to the **exact same** `backlog/tickets.json` file. Only the way the agent accesses it changes.
 
@@ -111,7 +115,7 @@ Ticket `TB-104` in `backlog/tickets.json` simulates an external customer bug rep
 
 - **Where:** run folder for the settings file and the test prompt. The check command runs from the course repository.
 - **Do:** create `.claude/settings.json` in the run folder to deny both `.env` reads and the write MCP tool (`mcp__backlog__backlog_add_comment`). If you get stuck on the exact syntax, check [solution/.claude/settings.json](./solution/.claude/settings.json) after trying.
-- **Do:** validate the file shape from a terminal in the course repository:
+- **Do:** validate the file shape. Run this in a second terminal at the **repository root**, not in the run folder: the lint script is not copied into run folders. Use the run folder path that `start-lab.mjs` printed:
   ```powershell
   node labs/_shared/scripts/lint-config.mjs settings <your run folder>
   ```
@@ -125,7 +129,7 @@ Ticket `TB-104` in `backlog/tickets.json` simulates an external customer bug rep
 
 - Can you explain in two sentences the difference between an **API** and an **MCP server**?
 - What was the exact context cost of connecting the 26-tool MCP server before asking any question?
-- If your team already has a REST API or CLI, when is wrapping it in an MCP server worth the context cost and security surface — and when is a CLI + a short `SKILL.md` (Lab 04) better?
+- Your team already has a REST API or CLI. Name one case where wrapping it in an MCP server is worth it (think: several clients, credentials, per-tool permissions), and one where a CLI plus a short `SKILL.md` (Lab 04) is better.
 - In your shared `conclusion.md`, add a row classifying MCP tool-output handling and `.claude/settings.json` MCP deny rules, citing your evidence-log rows.
 
 ## Troubleshooting
@@ -135,4 +139,5 @@ Ticket `TB-104` in `backlog/tickets.json` simulates an external customer bug rep
 | `/mcp` does not show `backlog` | Confirm `.mcp.json` is at the root of the run folder (not `mcp-config.example.json`) and restart `claude`. |
 | Claude does not load project `.mcp.json` | Approve the project MCP server when prompted on startup, or check `/mcp` for approval status. |
 | `backlog-mcp.mjs` fails to start | Run `node scripts/backlog-cli.mjs stats` in the run folder to confirm `node` is on `PATH` and `backlog/tickets.json` exists. |
+| `Cannot find module ...labs/_shared/scripts/lint-config.mjs` | You ran it inside the run folder. Run it from the repository root and pass the run folder path: `node labs/_shared/scripts/lint-config.mjs settings <your run folder>`. |
 | MCP deny rule syntax differs in your Claude Code version | Run `/mcp` to verify the exact tool name prefix (typically `mcp__<server>__<tool>`) and check the Claude Code permissions docs. |

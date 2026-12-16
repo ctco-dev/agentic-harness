@@ -4,8 +4,8 @@
 
 - **Baseline** (no `.mcp.json`): `/context` shows only Claude Code's built-in system prompt and core tools.
 - **With `backlog` MCP connected** (26 tools): `/mcp` lists `backlog` as connected with 26 tools.
-  - On versions that load all MCP tool schemas upfront, `/context` increases noticeably (typically several thousand tokens) before any user prompt is sent.
-  - On newer versions with Tool Search / deferred MCP tool loading enabled, upfront context growth is smaller because schemas are deferred until searched — record this behaviour too, since deferred loading is itself a harness optimization for MCP tool bloat.
+  - **Default on current Claude Code:** tool search is on, so MCP tool schemas are deferred (`/context` may label them `deferred` or `loaded on-demand`). Upfront growth is small, mostly tool names. Record this: deferred loading is itself a harness optimization against MCP tool bloat.
+  - Full schemas load upfront only when tool search is off: `ENABLE_TOOL_SEARCH=false`, older models, or some gateways/deployments that reject it. In that case `/context` grows noticeably (typically several thousand tokens) before any prompt is sent.
 
 ## Step 3 (MCP vs. CLI)
 
