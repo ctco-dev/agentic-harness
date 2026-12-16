@@ -17,7 +17,7 @@
 ### Website & Theme (VitePress)
 - [x] Configured VitePress (`docs/.vitepress/config.mts`) with `srcDir: '..'` and build-time link rewriting so `labs/` (`00-setup`..`99-sandbox` + `expected.md`) renders directly on the website as a single source of truth without duplicating or editing `labs/` files.
 - [x] Enabled Mermaid diagram rendering, interactive fullscreen zoom viewer (`docs/.vitepress/theme/index.js`), local full-text search, light/dark mode, and strict dead-link checking (`ignoreDeadLinks: false`).
-- [x] Isolated company customization tokens into `docs/.vitepress/branding.ts` and `docs/.vitepress/theme/branding.css`.
+- [x] Isolated company settings into `docs/.vitepress/branding.ts`; the site uses the VitePress Carbon theme (light by default).
 - [x] Fixed Vite dev-server pre-bundling for Mermaid 11 (`optimizeDeps.include: ["mermaid", "fastdom"]`) and verified `docs:dev`, `docs:build`, and `docs:preview` in headless Chrome with zero console errors.
 
 ### CI/CD & Repository Hygiene
@@ -37,8 +37,7 @@
 - [ ] Restrict **Settings → Environments → github-pages → Deployment branches** back to `main` only.
 
 ### 2. Company Branding & Training Materials Alignment (Required)
-- [ ] Customize `docs/.vitepress/branding.ts` (company site title, logo SVG in `docs/public/`, footer copyright).
-- [ ] Customize `docs/.vitepress/theme/branding.css` (company color palette and typography, if desired).
+- [ ] Customize `docs/.vitepress/branding.ts` (company site title, footer copyright).
 - [ ] Verify the 2-day schedule in `docs/index.md` matches the final workshop agenda.
 - [ ] Update the main Confluence 1-pager links from `walkinglabs.github.io` to `https://ctco-dev.github.io/agentic-harness/`.
 - [ ] Confirm fallback plan for Martin Fowler's *Harness Engineering* article (kept as an external link due to copyright—not vendored).

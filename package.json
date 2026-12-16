@@ -11,8 +11,10 @@
     "labs:start": "node labs/_shared/scripts/start-lab.mjs"
   },
   "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "^11.14.0",
     "vitepress": "^1.6.4",
+    "vitepress-carbon": "^1.7.0",
     "vitepress-plugin-mermaid": "^2.0.17"
   }
 }

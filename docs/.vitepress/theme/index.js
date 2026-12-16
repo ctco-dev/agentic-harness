@@ -1,4 +1,4 @@
-import DefaultTheme from 'vitepress/theme'
+import { VPCarbon } from 'vitepress-carbon'
 import './style.css'
 
 let mermaidViewer
@@ -257,7 +257,7 @@ function ensureMermaidObserver() {
 }
 
 export default {
-  extends: DefaultTheme,
+  extends: VPCarbon,
   enhanceApp(ctx) {
     queueMermaidBinding()
     ensureMermaidObserver()
