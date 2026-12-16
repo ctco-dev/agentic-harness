@@ -1,9 +1,23 @@
 # Agentic Harness Engineering: hands-on labs
 
 Practical labs for the Agentic Harness Engineering training. Each lab gives you a **prepared, isolated workspace**:
-one command creates it, and you follow a README with explicit *Do / Record / Expect* steps.
+one command creates it, and you follow a README with explicit *Where / Do / Expect* steps.
 
 Theory, schedule and reading live in the training material (Confluence). The labs live here.
+
+::: warning Read this first: you will work in two folders
+**This repository is not where you do the lab work.** It holds the instructions and scripts. Each lab is done in a separate **run folder**
+that a script creates for you **outside** the repository.
+
+| | Course repository | Run folder |
+|---|---|---|
+| **What it is** | the folder you cloned | a fresh practice project for one lab attempt |
+| **Where it is** | wherever you cloned it | `%USERPROFILE%\harness-labs\<lab>\<run>` |
+| **What you do there** | read instructions, run setup scripts, talk to the lab coach | start `claude` and do the lab |
+| **Change files there?** | no | yes, that is the point |
+
+Why: a run folder has only what the lab needs, with its own git history, so Claude cannot see other labs or the reference solutions.
+:::
 
 ## Quick start
 
@@ -12,7 +26,7 @@ node labs/_shared/scripts/check-env.mjs      # Node 20+, npm, Git (incl. Git Bas
 node labs/_shared/scripts/start-lab.mjs 00   # create your first run folder
 ```
 
-Run these from the repository root, in **PowerShell** (Windows Terminal). Missing tools? Run `labs\_shared\scripts\install-prereqs.ps1` (winget; see [00-setup](./00-setup/README.md)).
+Run these from the course repository root, in **PowerShell** (Windows Terminal). Missing tools? Run `labs\_shared\scripts\install-prereqs.ps1` (winget; see [00-setup](./00-setup/README.md)).
 
 Then open the lab's `README.md` and follow it. Run folders are created **outside this repository** (`%USERPROFILE%\harness-labs\<lab>\<run>`,
 override with `HARNESS_LABS_DIR`), each with its own fresh git history, so the agent can't see other labs, other variants or the reference solutions.
@@ -67,19 +81,19 @@ labs/
 
 - **Approved environments, non-sensitive data, safe operations only.** No production credentials or customer data. Secrets in labs are obviously fake.
 - **Agent output is not deterministic.** Repeat key comparisons at least twice when time allows and record the model and Claude Code version.
-- **Record evidence as you go** in `%USERPROFILE%\harness-labs\<lab>\evidence-log.md`. The setup script also creates one shared `%USERPROFILE%\harness-labs\conclusion.md` to summarize your takeaways across labs; cite both the lab ID and evidence row. Both locations follow `HARNESS_LABS_DIR` if set, and the script prints their paths.
+- **You do not have to keep notes by hand.** If you want a written trail, the [lab coach](#optional-lab-coach) drafts evidence log entries and a conclusion from what you share, and writes them only after you approve. The setup script prints where both files live (they follow `HARNESS_LABS_DIR` if set).
 - **Settings, hooks, skills and subagent syntax change between Claude Code versions.** The labs say which version they were tested with; if something differs, check the [official docs](https://code.claude.com/docs/en/overview).
 - **Don't read `solution/` first.**
 
 ## Optional lab coach
 
-Open a **separate Claude Code session at the repository root** and invoke
+Open a **separate Claude Code session in the course repository** and invoke
 `/lab-executor`. Tell it which lab you are doing. It guides the next step,
 helps draft evidence from the observations you share, and proposes conclusions
-for your review. You run the experiments and decide what the evidence means.
+for your review. You do the labs and decide what the evidence means.
 
-Keep the coach out of the experimental run folders and sessions: installing its
-skill there or globally could affect the comparison. The coach cannot see the
+Keep the coach out of run folders and lab sessions: installing its
+skill there or globally could change your results. The coach cannot see the
 other session automatically; share relevant excerpts or explicitly permit it
 to read specific artifacts. Do not share real secrets or sensitive data.
 

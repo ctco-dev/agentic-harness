@@ -9,6 +9,20 @@
 | **Related theory** | Claude Code 101 (Claude Academy), section "Before you start" |
 | **Tested with** | Claude Code 2.1.345, model Sonnet 5.5 (`claude-sonnet-5-5`) |
 
+::: warning Read this first: you will work in two folders
+**This repository is not where you do the lab work.** It holds the instructions and scripts. Each lab is done in a separate **run folder**
+that a script creates for you **outside** the repository.
+
+| | Course repository | Run folder |
+|---|---|---|
+| **What it is** | the folder you cloned | a fresh practice project for one lab attempt |
+| **Where it is** | wherever you cloned it | `%USERPROFILE%\harness-labs\<lab>\<run>` |
+| **What you do there** | read instructions, run setup scripts, talk to the lab coach | start `claude` and do the lab |
+| **Change files there?** | no | yes, that is the point |
+
+Why: a run folder has only what the lab needs, with its own git history, so Claude cannot see other labs or the reference solutions.
+:::
+
 ## 1. Prerequisites
 
 Required: **Git** (on Windows this includes Git Bash), **Node.js 20+** (includes npm), **Claude Code** signed in with your organisational account,
@@ -50,19 +64,19 @@ instructions that Claude Code loads when you call it. Using the coach is optiona
 
 **What it does not do**
 
-- It does not run the experiment for you. You type the prompts, watch what happens and decide what it means.
+- It does not do the lab for you. You type the prompts, watch what happens and decide what it means.
 - It cannot see your other Claude Code session. Paste in the output you want it to look at, or explicitly allow it to read specific files.
 
 **How to use it**
 
 You will have two terminals side by side:
 
-| Terminal | Where you start `claude` | What it is for |
+| Terminal | Where you start `claude` | What you type there |
 |---|---|---|
-| **Coach** | the repository root | guidance and notes |
-| **Experiment** | the lab run folder | the lab prompts |
+| **Coach terminal** | course repository | `/lab-executor` and your questions about the lab |
+| **Lab terminal** | run folder | the prompts from the lab steps |
 
-1. In the coach terminal, `cd` to the repository root and start `claude`.
+1. In the coach terminal, `cd` to the course repository and start `claude`.
 2. Type `/lab-executor` and say where you are, for example:
 
    ```text
@@ -71,8 +85,8 @@ You will have two terminals side by side:
 
 3. Follow the steps below. Come back to the coach whenever you want the next step or are stuck.
 
-::: warning Keep the coach out of the experiment
-Start the coach only at the repository root. Do not copy the skill into a run folder or install it globally: the experiment session would pick
+::: warning Keep the coach out of the run folder
+Start the coach only in the course repository. Do not copy the skill into a run folder or install it globally: the lab session would pick
 it up, and your results would no longer be comparable.
 :::
 
@@ -80,7 +94,8 @@ it up, and your results would no longer be comparable.
 
 ### Step 1: Check your environment
 
-- **Do:** from the repository root run
+- **Where:** course repository.
+- **Do:** from the top folder of the course repository run
 
   ```bash
   node labs/_shared/scripts/check-env.mjs
@@ -90,6 +105,7 @@ it up, and your results would no longer be comparable.
 
 ### Step 2: Create your first run folder
 
+- **Where:** course repository. This is the step that creates the second folder.
 - **Do:**
 
   ```bash
@@ -101,8 +117,9 @@ it up, and your results would no longer be comparable.
 
 ### Step 3: First run of Claude Code
 
-- **Do:** `cd` into the run folder, start `claude`, and sign in if asked. Before your first prompt, look under the input box and check the
-  **permission mode** (for example `default`, `auto` or `plan`). `Shift+Tab` cycles through the modes. Then paste these prompts one at a time:
+- **Where:** **run folder**, not the course repository.
+- **Do:** `cd` into the run folder (the path printed in step 2), start `claude`, and sign in if asked. Before your first prompt, look under the input box and check the
+  **permission mode** (for example `auto mode on`, `manual mode on` or `plan mode on`). `Shift+Tab` cycles through the modes. Then paste these prompts one at a time:
 
   ```text
   Explain what this project does and how it is structured, in five bullets.
@@ -113,23 +130,19 @@ it up, and your results would no longer be comparable.
   ```
 
 - **Expect:** what you see depends on the mode.
-  - In `default` mode, reading files runs without asking, but shell commands (the tests and the type check) ask for your approval first.
-  - In `auto` mode (the default in recent versions), routine read and test commands run **without any prompt**. Auto mode still pauses for riskier actions.
+  - In **manual** mode (called `default` in settings files), reading files and read-only commands such as `git ls-files` usually run without asking.
+    Running the tests and the type check asks for your approval first.
+  - In **auto** mode (the starting mode in current versions), the tests and the type check run **without any prompt**. A background safety check can still block riskier actions.
 
   Neither outcome is a failure. Notice which tool calls asked for permission and which ran without asking. Watch the loop: gather context → act → verify.
-- **Optional:** to see an approval gate whatever your mode, ask Claude to *"Create a file called notes.txt containing the word hello."* and see whether it asks first.
+- **Optional:** to see an approval gate, press `Shift+Tab` until you see `manual mode on`, then ask Claude to *"Create a file called notes.txt containing the word hello."* It asks before writing the file. In auto mode it creates the file without asking.
   Lab 02 (Permissions) covers modes and rules in depth.
 
 ### Step 4: Look at the context
 
+- **Where:** run folder, in the same Claude Code session.
 - **Do:** run `/context` inside Claude Code. Then run `/permissions` and `/help`.
 - **Expect:** a breakdown of what occupies the window (system prompt, tools, conversation). Exact output differs by version. Notice how much of the window is used before you have asked for anything. `/permissions` lists the rules the tool enforces, which are separate from anything you typed in a prompt.
-
-## 4. Check yourself
-
-- Can you name the three phases of the agent loop you just watched?
-- Can you point at one instruction-like thing (something you or a file *asked* Claude to do) and one enforced-by-the-tool thing (a permission mode or rule from `/permissions`) in what you saw?
-- Which permission mode were you in, and what would have been different in another mode?
 
 ## Troubleshooting
 

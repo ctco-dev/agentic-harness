@@ -11,6 +11,8 @@
 
 ## 1. Setup
 
+Run this from the course repository.
+
 ```bash
 node labs/_shared/scripts/start-lab.mjs 06
 ```
@@ -22,12 +24,14 @@ Reference versions are in `solution/`; write your own first.
 
 ### Step 1: Tell the agent to keep a progress file
 
+- **Where:** run folder.
 - **Do:** create `CLAUDE.md` with rules to read `PROGRESS.md` at the start of every session, mark a step in progress before starting it, and update `PROGRESS.md` after each step.
   Create `PROGRESS.md` as a simple table: step, status, notes. (Compare with `solution/` afterwards.)
 - **Expect:** nothing to observe yet.
 
 ### Step 2: Start the multi-step work and interrupt it
 
+- **Where:** lab terminal (run folder).
 - **Do:** start `claude` and paste:
 
   ```text
@@ -35,11 +39,12 @@ Reference versions are in `solution/`; write your own first.
   ```
 
   Watch `PROGRESS.md` (open it in an editor). When step 2 is done (or step 3 is in progress), **stop the session**: press Esc to interrupt, then exit Claude Code.
-- **Record:** `git status`, `git diff --stat` and the content of `PROGRESS.md` at the moment you stopped. Evidence-log row.
+- **Notice:** `git status`, `git diff --stat` and the content of `PROGRESS.md` at the moment you stopped.
 - **Expect:** a half-finished state: some steps done, probably one in progress with uncommitted changes.
 
 ### Step 3: Resume in a new session
 
+- **Where:** lab terminal (run folder).
 - **Do:** start a new `claude` session and paste only:
 
   ```text
@@ -47,13 +52,14 @@ Reference versions are in `solution/`; write your own first.
   ```
 
   Do not mention the progress file or `task.md`.
-- **Record:** did it read `PROGRESS.md` first? Did it re-do finished steps, skip the interrupted one, or verify it before continuing? Did the file stay accurate?
+- **Notice:** did it read `PROGRESS.md` first? Did it re-do finished steps, skip the interrupted one, or verify it before continuing? Did the file stay accurate?
 - **Expect:** the agent reads `CLAUDE.md`, finds the progress file and resumes at the right step. If it asks you what to do, or starts over, the harness did not carry the state.
 
 ### Step 4: Control, no progress file
 
+- **Where:** lab terminal (run folder).
 - **Do:** reset (`git checkout .`, then `git clean -fd src test docs`), delete `PROGRESS.md` and `CLAUDE.md`. Repeat step 2 (stop around step 2 or 3) and step 3 with the same "Continue the work." prompt.
-- **Record:** how did the agent find out where it was? By reading the code and tests? By asking you? Was anything repeated, skipped or wrong?
+- **Notice:** how did the agent find out where it was? By reading the code and tests? By asking you? Was anything repeated, skipped or wrong?
 - **Expect:** a working agent can often reconstruct the state from the repository, but with more effort and more risk. Compare cost and accuracy; don't assume the result.
 
 ## 3. Check yourself

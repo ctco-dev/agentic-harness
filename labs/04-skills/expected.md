@@ -12,4 +12,4 @@
 
 ## Normal variance
 
-Triggering is probabilistic. If it fires one run out of two, say so in the evidence log and tighten the description.
+Triggering is probabilistic. If it fires one run out of two, note that and tighten the description.

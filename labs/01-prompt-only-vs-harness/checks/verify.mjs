@@ -136,6 +136,6 @@ const passed = results.filter((r) => r.ok).length;
 console.log(`\nFeatures passing:   ${passed}/${results.length}`);
 console.log(`Typecheck:          ${typecheck ? "pass" : "FAIL"}`);
 console.log(`Agent's own tests:  ${!hasTests ? "none written" : tests ? "pass" : "FAIL"}`);
-console.log(`\nCopy these numbers into your evidence log. If the agent said "everything works" and this says otherwise, you have observed the premature completion failure mode.`);
+console.log(`\nCompare these numbers with what the agent claimed. If the agent said "everything works" and this says otherwise, you have observed the premature completion failure mode.`);
 const valid = passed === results.length && typecheck && (!hasTests || tests);
 process.exit(valid ? 0 : 1);

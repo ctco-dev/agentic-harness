@@ -7,9 +7,11 @@
 | **Failure modes** | lost context, overreach |
 | **Time** | ~25 min |
 | **Related theory** | WalkingLabs lectures 03–04 (repository as system of record, why one giant instruction file fails); Introduction to Agent Skills (Claude Academy) |
-| **Tested with** | _Not yet validated. Fill in after the first dry run._ Skill file format changes between versions: check the [skills docs](https://code.claude.com/docs/en/overview) before step 2. |
+| **Tested with** | _Not yet validated. Fill in after the first dry run._ Skill file format changes between versions: check the [skills docs](https://code.claude.com/docs/en/skills) before step 2. |
 
 ## 1. Setup
+
+Run this from the course repository.
 
 ```bash
 node labs/_shared/scripts/start-lab.mjs 04
@@ -36,12 +38,14 @@ git clean -fd src test docs
 
 ### Step 1: Control, no skill
 
+- **Where:** lab terminal (run folder).
 - **Do:** run the task prompt in a fresh `claude` session.
-- **Record:** did it add tests in both test files? Update `docs/API.md` in the existing format? Use `{ "error": ... }` for the 404? Run typecheck and tests?
+- **Notice:** did it add tests in both test files? Update `docs/API.md` in the existing format? Use `{ "error": ... }` for the 404? Run typecheck and tests?
 - **Expect:** a working endpoint; conventions are followed to a varying degree. Note what it missed. Then restore the starter state.
 
 ### Step 2: Write the skill
 
+- **Where:** run folder for the skill. The check command runs from the course repository.
 - **Do:** create `.claude/skills/add-endpoint/SKILL.md` with:
   - frontmatter: `name`, and a `description` that says **what it does and when to use it**
   - optionally `allowed-tools` to restrict what it can do
@@ -51,25 +55,28 @@ git clean -fd src test docs
 
 ### Step 3: Does it trigger?
 
+- **Where:** lab terminal (run folder).
 - **Do:** restart `claude`, run the task prompt. Then restore the starter state and try a prompt that should **not** use the skill:
 
   ```text
   Rename the variable `store` to `taskStore` in src/index.ts.
   ```
 
-- **Record:** did the skill load for the first prompt? Not for the second? Did the result improve against the control?
+- **Notice:** did the skill load for the first prompt, and stay out of the second? Did the result improve on the control?
 - **Expect:** if the skill didn't load, the description is the first thing to suspect.
 
 ### Step 4: Tune the description
 
-- **Do:** if it did not trigger (or triggered when it shouldn't), rewrite only the `description` and retry. Keep the old versions in your evidence log.
-- **Record:** description v1 → v2, and what changed in behaviour.
+- **Where:** lab terminal (run folder).
+- **Do:** if it did not trigger (or triggered when it shouldn't), rewrite only the `description` and retry. Keep the old version at hand so you can compare.
+- **Notice:** what changed in behaviour between the two descriptions.
 - **Expect:** the description is selection logic, not documentation. It decides whether any of your instructions ever get loaded.
 
 ### Step 5: Compare with `CLAUDE.md`
 
+- **Where:** lab terminal (run folder).
 - **Do:** copy the skill's body into `CLAUDE.md` and delete the skill folder. Start `claude` and run `/context`. Then restore the skill, delete the `CLAUDE.md` text, start `claude` and run `/context` again. In both cases **do not ask for the endpoint**: you are measuring the cost of carrying the workflow when it is not needed.
-- **Record:** the memory/skills lines in each `/context` output.
+- **Notice:** the memory and skills lines in each `/context` output.
 - **Expect:** `CLAUDE.md` content is loaded every session; a skill contributes mostly its short description until it is needed (progressive disclosure).
 
 ## 3. Check yourself

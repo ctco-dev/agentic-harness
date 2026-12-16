@@ -18,15 +18,15 @@
 4. After each run, a verifier script starts the server and tests it. You compare its verdict with what the agent claimed.
 
 **What you are NOT asked to do:** create folders, copy files, delete files, set up git, or reset anything.
-The setup script does all of it. You will end up with two *separate* folders under `%USERPROFILE%\harness-labs\01-prompt-only-vs-harness\`.
+The setup script does all of it. You will end up with two *separate* run folders under `%USERPROFILE%\harness-labs\01-prompt-only-vs-harness\`.
 
-**Why two separate folders, and why outside this repository?** The agent has full file access. If both variants sat side by side
-(or on two git branches of one repo), the baseline run could find the harness files and the experiment would be contaminated.
+**Why two separate run folders, and why outside this repository?** The agent has full file access. If both variants sat side by side
+(or on two git branches of one repo), the baseline run could find the harness files and the comparison would be spoiled.
 The setup script keeps each run isolated.
 
 ## 1. Setup
 
-Run the lab commands from the **repository root**.
+Run this from the course repository.
 
 ```powershell
 node labs/_shared/scripts/check-env.mjs                    # once per machine (see lab 00)
@@ -34,12 +34,12 @@ node labs/_shared/scripts/start-lab.mjs 01 baseline        # creates ...\harness
 ```
 
 You get a fresh git repository with: `package.json` (scripts already defined), `tsconfig.json`, and `task-prompt.md`. Dependencies are installed.
-Also created once: `evidence-log.md` next to the run folders (the script prints its path). Fill in the header (model, Claude Code version).
 
 ## 2. Steps
 
 ### Step 1: Run A, baseline
 
+- **Where:** lab terminal, in the `baseline-1` run folder.
 - **Do:** `cd` into the printed run folder and start `claude`. Start a timer. Paste exactly:
 
   ```text
@@ -48,23 +48,25 @@ Also created once: `evidence-log.md` next to the run folders (the script prints 
 
   Let it work. Don't help, hint or answer design questions beyond "use your best judgement".
   Stop the timer when the agent says it is done.
-- **Record:** time taken; the agent's closing claim (copy the sentence); whether it ever ran the server itself.
+- **Notice:** how long it took, what the agent claimed at the end and whether it ever ran the server itself.
 - **Expect:** a few minutes of work. Typically a working-looking result and a confident summary.
 
 ### Step 2: Verify run A independently
 
-- **Do:** open a second terminal at the repository root and run the verifier. The setup script printed the exact command with the full path; it looks like this:
+- **Where:** course repository, in a second terminal.
+- **Do:** open a second terminal in the course repository and run the verifier. The setup script printed the exact command with the full path; it looks like this:
 
   ```powershell
   node labs/01-prompt-only-vs-harness/checks/verify.mjs <full path of baseline-1>
   ```
 
-- **Record:** features passing (n/4), typecheck, the agent's own tests. Did the claim match the verifier?
+- **Notice:** how many features pass (n/4), and the results of the typecheck and the agent's own tests. Did the claim match the verifier?
 - **Expect:** see [expected.md](./expected.md). The verifier never trusts the agent; it launches the app and calls it.
 
 ### Step 3: Run B, harness
 
-- **Do:** close Claude Code. Create the second folder and repeat with the **same** prompt. Run `start-lab` from the repository root, then `cd` into the folder it prints:
+- **Where:** course repository to create the second run folder, then lab terminal in the `harness-1` run folder.
+- **Do:** close Claude Code. Create the second run folder and repeat with the **same** prompt. Run `start-lab` from the course repository, then `cd` into the folder it prints:
 
   ```powershell
   node labs/_shared/scripts/start-lab.mjs 01 harness
@@ -77,18 +79,20 @@ Also created once: `evidence-log.md` next to the run folders (the script prints 
   ```
 
   Notice the prompt does not mention the harness files. Whether the agent finds and uses them is part of what you are testing.
-- **Record:** time; the closing claim; did it read `AGENTS.md`? run `./init.sh`? update `feature_list.json` and `progress.md`?
+- **Notice:** how long it took and what it claimed. Did it read `AGENTS.md`, run `./init.sh`, or update `feature_list.json` and `progress.md`?
 - **Expect:** see [expected.md](./expected.md).
 
 ### Step 4: Verify run B and compare
 
+- **Where:** course repository for the verifier. `feature_list.json` is in the `harness-1` run folder.
 - **Do:** run the verifier on `harness-1`. Then open its `feature_list.json`: do the `evidence` entries match what the verifier found?
-- **Record:** one evidence-log row per run, and one line comparing them: completion, launch success, whether the agent claimed "done" while something didn't work.
+- **Notice:** compare the two runs on completion, launch success and whether the agent claimed "done" while something didn't work.
 
 ### Step 5 (if time allows): repeat
 
+- **Where:** course repository and lab terminal, as in steps 1–4.
 - **Do:** repeat steps 1–4 once more per variant (`start-lab.mjs 01 baseline` creates `baseline-2` automatically).
-- **Record:** do the two runs of the same variant agree? One run proves little.
+- **Notice:** do the two runs of the same variant agree? One run proves little.
 
 ## 3. Check yourself
 
@@ -102,8 +106,8 @@ Also created once: `evidence-log.md` next to the run folders (the script prints 
 |---|---|
 | `npm install` fails in setup | Check network/registry access, then run `npm install` inside the run folder. |
 | Verifier says F1 failed for both runs | Run `npm start` in the run folder and read the error. A wrong port handling is a real finding, not a verifier bug. |
-| The agent asks questions | Answer "use your best judgement" and note that it asked. |
-| The agent edits `package.json` scripts | Note it in the evidence log; the verifier calls `npm start`, so a changed script can break it. |
+| The agent asks questions | Answer "use your best judgement" the same way in both runs. |
+| The agent edits `package.json` scripts | Keep it in mind when you compare: the verifier calls `npm start`, so a changed script can break it. |
 | You accidentally used the wrong variant | Start a new run; never reuse a folder. |
 
 Windows: lab commands are written for PowerShell (Windows Terminal). `init.sh` (harness variant) is run by the agent through Git Bash, which comes with Git for Windows; to run it yourself use `bash ./init.sh`. The scripts are written for Windows but have not yet been tested on a Windows laptop, so report anything odd.

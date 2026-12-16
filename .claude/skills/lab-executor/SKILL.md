@@ -28,7 +28,7 @@ experiment, make the observations, and own the conclusions.
 
 ## During the lab
 
-1. Explain only the next **Do** and **Record** steps, without giving away the
+1. Explain only the next **Do** and **Notice** steps, without giving away the
    outcome. Let the participant run them and ask for the relevant output or
    observations. Encourage the documented independent checks and repeats.
 2. The coach cannot see another session automatically. Ask the participant to

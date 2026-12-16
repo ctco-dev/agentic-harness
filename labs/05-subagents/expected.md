@@ -21,4 +21,4 @@
 
 ## Normal variance
 
-Neither approach finds all six every time. Count what each found in this run, and say so in the evidence log.
+Neither approach finds all six every time. Count what each found in this run.

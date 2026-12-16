@@ -11,6 +11,8 @@
 
 ## 1. Setup (one command)
 
+Run this from the course repository.
+
 ```bash
 node labs/_shared/scripts/start-lab.mjs NN-name [variant]
 ```
@@ -20,12 +22,13 @@ Everything below happens inside the run folder it prints.
 
 ## 2. Steps
 
-For each step: **Do**, **Record**, **Expect**.
+For each step: **Where**, **Do**, **Expect**, plus **Notice** when there is something specific to look for.
 
 ### Step 1: <title>
 
+- **Where:** course repository | lab terminal (run folder).
 - **Do:** …
-- **Record:** … (which row/columns of the evidence log)
+- **Notice:** what to look for.
 - **Expect:** … (what a normal result looks like, and what normal variance looks like)
 
 ## 3. Check yourself
@@ -44,7 +47,7 @@ For each step: **Do**, **Record**, **Expect**.
 ## Authoring rules for lab maintainers
 
 1. Setup must be one command; the run folder must already contain the starter state.
-2. Every step has Do / Record / Expect. Say what result to expect, and what counts as normal variance.
+2. Every step has Where / Do / Expect. Do not ask participants to write things down. Say what result to expect, and what counts as normal variance.
 3. Put prompts in code blocks so learners copy them verbatim (symmetry between runs matters).
 4. Use obviously fake secrets only. No real credentials anywhere.
 5. Put the harness under test in `solution/` or `variants/`, never in `workspace/` unless every run needs it.

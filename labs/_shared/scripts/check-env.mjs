@@ -7,7 +7,7 @@ const checks = [
   { name: "Node.js >= 20", cmd: "node", args: ["--version"], ok: (out) => Number(/v(\d+)/.exec(out)?.[1]) >= 20 },
   { name: "npm", cmd: "npm", args: ["--version"] },
   { name: "Git", cmd: "git", args: ["--version"] },
-  { name: "Claude Code (claude)", cmd: "claude", args: ["--version"], note: "Record this version in your evidence log." },
+  { name: "Claude Code (claude)", cmd: "claude", args: ["--version"] },
 ];
 
 if (process.platform === "win32") {

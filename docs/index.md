@@ -17,7 +17,7 @@ Choose your entry point—theory lectures and hands-on labs live together in thi
   </a>
   <a href="./labs/" class="card">
     <h3>Hands-on Labs (00–99)</h3>
-    <p>Prepared, isolated workspaces with explicit Do / Record / Expect experiments and a capstone red-team hardening challenge.</p>
+    <p>Prepared, isolated workspaces with explicit Do / Expect experiments and a capstone red-team hardening challenge.</p>
   </a>
   <a href="./labs/00-setup/" class="card">
     <h3>Machine Setup (Lab 00)</h3>
