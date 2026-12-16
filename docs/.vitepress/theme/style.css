@@ -1,0 +1,246 @@
+/* Layout for custom page elements only; colors and typography come from the default VitePress theme. */
+
+/* ---------- Mermaid Charts & Fullscreen Viewer ---------- */
+.vp-doc .mermaid {
+  background: transparent;
+  border: 0;
+  padding: 12px 0;
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.vp-doc .mermaid svg {
+  display: block;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: min(68vh, 760px) !important;
+  margin: 0 auto;
+}
+
+.vp-doc .mermaid::after {
+  content: 'Click to expand';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.vp-doc .mermaid:hover::after,
+.vp-doc .mermaid:focus-visible::after {
+  opacity: 1;
+}
+
+.vp-doc .mermaid:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 6px;
+}
+
+.dark .vp-doc .mermaid::after {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.has-mermaid-viewer,
+html.has-mermaid-viewer body {
+  overflow: hidden;
+}
+
+.mermaid-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+}
+
+.mermaid-viewer.is-open {
+  display: block;
+}
+
+.mermaid-viewer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--vp-c-bg);
+}
+
+.mermaid-viewer__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mermaid-viewer__toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mermaid-viewer__tool,
+.mermaid-viewer__close {
+  border: 0;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mermaid-viewer__tool:hover,
+.mermaid-viewer__close:hover {
+  background: var(--vp-c-bg-elv);
+}
+
+.mermaid-viewer__tool--label {
+  width: auto;
+  min-width: 72px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mermaid-viewer__body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  cursor: zoom-out;
+  background: var(--vp-c-bg);
+}
+
+.mermaid-viewer__stage {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.mermaid-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  background: transparent;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ---------- Card components for landing page ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 20px;
+  background-color: var(--vp-c-bg-elv);
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.dark .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  margin: 0 0 8px 0 !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--vp-c-text-1);
+}
+
+.card p {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* ---------- Index list ---------- */
+.index-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 16px 0 !important;
+}
+
+.index-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 12px !important;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.index-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vp-c-brand-1);
+}
+
+.index-list strong {
+  color: var(--vp-c-text-1);
+}
+
+.index-list a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Sidebar section titles ---------- */
+/* Carbon draws these smaller than their links; make them read as headings. */
+html .VPSidebar .VPSidebarItem.level-0 > .item > .text {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--vp-c-text-1);
+}
+
+/* Room for the longer section titles on one line. */
+html:root {
+  --vp-sidebar-width: 272px;
+}
+
+/* One card per row on phones. */
+@media (max-width: 640px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

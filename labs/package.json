@@ -1,0 +1,9 @@
+{
+  "name": "harness-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-env": "node _shared/scripts/check-env.mjs",
+    "start-lab": "node _shared/scripts/start-lab.mjs"
+  }
+}

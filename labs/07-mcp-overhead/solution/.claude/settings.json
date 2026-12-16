@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "mcp__backlog__backlog_add_comment"
+    ]
+  }
+}
