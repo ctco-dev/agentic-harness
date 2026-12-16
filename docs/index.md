@@ -2,12 +2,6 @@
 
 Welcome to our self-hosted 2-day **Agentic Harness Engineering** workshop. Through systematic environment design, state management, verification, and control systems, this training teaches you how to make AI coding agents like Claude Code and Codex reliably build features, fix bugs, and automate engineering work.
 
-Core industry references synthesized in this curriculum:
-- [Martin Fowler: Harness Engineering](https://martinfowler.com/articles/harness-engineering.html)
-- [OpenAI: Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)
-- [Anthropic: Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-- [Anthropic: Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)
-
 ## Get started
 
 Choose your entry point—theory lectures and hands-on labs live together in this site.
@@ -91,3 +85,7 @@ graph TD
   <li><strong>Verify work</strong> using independent, end-to-end checks and feedback loops.</li>
   <li><strong>Harden real harnesses</strong> against prompt injection, scope creep, and unsafe actions.</li>
 </ul>
+
+## License & Attribution
+
+Lectures 01–12 are adapted from [WalkingLabs' Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering) under the MIT License. See the [third-party notices](https://github.com/ctco-dev/agentic-harness/blob/main/THIRD_PARTY_NOTICES.md) for full copyright and license details.

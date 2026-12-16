@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import path from "node:path";
 import { defineConfig } from "vitepress";
+import { baseConfig } from "vitepress-carbon/config";
 import { withMermaid } from "vitepress-plugin-mermaid";
 import { branding } from "./branding";
 
@@ -86,6 +87,9 @@ function rewriteLabsLinksPlugin(md: any) {
 
 export default withMermaid(
   defineConfig({
+    extends: baseConfig,
+    // Light unless the reader picks dark. VitePress types only list "dark", hence the cast.
+    appearance: { initialValue: "light" as "dark" },
     srcDir: "..",
     base: branding.basePath,
     title: branding.siteTitle,
@@ -119,8 +123,6 @@ export default withMermaid(
       "node_modules/**",
     ],
 
-    head: [["link", { rel: "icon", type: "image/svg+xml", href: branding.brandLogo }]],
-
     vite: {
       optimizeDeps: {
         include: ["mermaid", "fastdom"],
@@ -128,25 +130,12 @@ export default withMermaid(
     },
 
     markdown: {
-      theme: {
-        light: "github-light",
-        dark: "github-dark",
-      },
       config(md) {
         rewriteLabsLinksPlugin(md);
       },
     },
 
     mermaid: {
-      theme: "base",
-      themeVariables: {
-        primaryColor: "#F4F3EE",
-        primaryBorderColor: "#D1D1D1",
-        primaryTextColor: "#1A1A1A",
-        lineColor: "#B3B3B3",
-        fontFamily: "Inter, sans-serif",
-        fontSize: "18px",
-      },
       flowchart: {
         nodeSpacing: 40,
         rankSpacing: 56,
@@ -155,7 +144,6 @@ export default withMermaid(
     },
 
     themeConfig: {
-      logo: branding.brandLogo,
       search: {
         provider: "local",
       },
@@ -167,12 +155,6 @@ export default withMermaid(
           activeMatch: "^/lecture-",
         },
         { text: "Labs", link: "/labs/", activeMatch: "^/labs/" },
-        {
-          text: "Martin Fowler ↗",
-          link: "https://martinfowler.com/articles/harness-engineering.html",
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
       ],
       sidebar: sharedSidebar,
       outline: {

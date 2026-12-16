@@ -31,4 +31,4 @@ npm run labs:start -- 00
 
 ## License & Attribution
 
-Lectures 01–12 and the base VitePress styling are adapted from [WalkingLabs' Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering) under the MIT License. See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for full copyright and provenance details.
+Lectures 01–12 and parts of the site theme code are adapted from [WalkingLabs' Learn Harness Engineering](https://github.com/walkinglabs/learn-harness-engineering) under the MIT License. The website uses the [VitePress Carbon](https://github.com/brenoepics/vitepress-carbon) theme (MIT License) and its bundled [Mona Sans](https://github.com/github/mona-sans) font (SIL Open Font License 1.1). See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for full copyright and provenance details.
